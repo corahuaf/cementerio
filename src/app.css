@@ -1,0 +1,40 @@
+@import 'tailwindcss';
+
+/**
+ * Variables globales de layout.
+ * --header-height: altura del encabezado; usada en calc() del área principal.
+ * --safe-bottom: margen inferior para dispositivos con barra de gestos (iOS/Android).
+ */
+:root {
+	--header-height: 3.5rem;
+	--safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 640px) {
+	:root {
+		--header-height: 4rem;
+	}
+}
+
+@media (min-width: 768px) {
+	:root {
+		--header-height: 4.5rem;
+	}
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* Evita que el zoom automático en iOS desplace el layout al enfocar inputs */
+@supports (-webkit-touch-callout: none) {
+	input,
+	select,
+	textarea {
+		font-size: 16px;
+	}
+}
