@@ -13,6 +13,7 @@
 	import { onMount } from 'svelte';
 	import { loteSeleccionado, instanciaMapa, mapaData } from '$lib/stores/storeCatastro.js';
 	import { MAPA_CONFIG } from '$lib/config/mapa.js';
+	import { base } from '$app/paths';
 
 	/** Contenedor DOM donde MapLibre monta el canvas WebGL. */
 	/** @type {HTMLDivElement} */
@@ -74,7 +75,7 @@
 				const { fuente, capas, geojsonUrl } = MAPA_CONFIG;
 
 				try {
-					const response = await fetch(geojsonUrl);
+					const response = await fetch(`${base}/data/lotes.geojson`);
 
 					if (!response.ok) {
 						throw new Error(`HTTP ${response.status}: ${response.statusText}`);

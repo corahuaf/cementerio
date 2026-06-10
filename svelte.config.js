@@ -1,18 +1,22 @@
 import adapter from '@sveltejs/adapter-static';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
 const config = {
 	kit: {
 		adapter: adapter({
-			pages: 'build', // Carpeta donde se generará la web compilada
+			pages: 'build',
 			assets: 'build',
-			fallback: 'index.html', // Necesario para que GitHub Pages maneje rutas dinámicas
+			fallback: 'index.html',
 			precompress: false,
 			strict: true
 		}),
-		// Si tu repositorio se llama "visor-catastral", descomenta la siguiente línea:
-		// paths: { base: process.argv.includes('dev') ? '' : '/visor-catastral' }
-	}
+		paths: {
+			// Si está en producción usa '/cementerio', si es local usa vacío ''
+			base: process.env.NODE_ENV === 'production' ? '/cementerio' : ''
+		}
+	},
+	preprocess: vitePreprocess()
 };
 
 export default config;
